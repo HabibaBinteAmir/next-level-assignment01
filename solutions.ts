@@ -65,6 +65,21 @@ const getPopularCourses=   (courses:Course[],minStudent:number):Course[]=>
 }
 
 
+function pluckValues<T,K extends keyof T> (items:T[],key:K):T[K][]{
+const result :T[K][] =[];
+for(const item of items){
+    result.push(item[key]);
+}
+ 
+ return result;
+
+}
+
+
+
+
+
+
 class Employee {
     protected name:string;
     private baseSalary :number;
@@ -74,7 +89,7 @@ class Employee {
         this.baseSalary=baseSalary;
     }
     getDetails():string{
-        return`Employee: ${this.name},BaseSalary: ${this.baseSalary}`;
+        return`Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
     }
 }
 class Manager extends Employee{
@@ -91,9 +106,7 @@ class Manager extends Employee{
   getRoleInfo(): string {
 
     return `Manager of ${this.department}: ${this.name}`;
-
-
-  }
+ }
 }
 
 
